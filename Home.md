@@ -1,5 +1,14 @@
 # Feature discussion
 
+## Update strategies
+
+* Python / JavaScript API:
+  * Breaking changes are okay
+  * User decides update time
+* Web API:
+  * Breaking changes only after deprecation period
+  * Service provider decides update time, user needs time to make adjustements
+
 ## New features and API stability
 
 Assume that micro introduces a new announcement feature with the following API:
