@@ -3,7 +3,7 @@
 ## Update strategies
 
 * Python / JavaScript API:
-  * Breaking changes are okay
+  * Breaking changes okay
   * User decides update time
 * Web API:
   * Breaking changes only after deprecation period
