@@ -7,7 +7,7 @@
   * User decides update time
 * Web API:
   * Breaking changes only after deprecation period
-  * Service provider decides update time, user needs time to make adjustements
+  * Service provider decides update time, user needs time to make adjustments
 
 ## New features and API stability
 
