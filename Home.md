@@ -75,8 +75,8 @@ Advanced translation example:
         return micro.bind.translate(ctx, n > 3 ? "edited-by-overflow" : "edited-by", "n", n);
     }
     {
-        "edited-by": "edited by {authors}"
-        "edited-by-overflow": ["edited by {authors} and {n} other", "edited by {authors} and {n} others]
+        "edited-by": "edited by {authors}",
+        "edited-by-overflow": ["edited by {authors} and {n} other", "edited by {authors} and {n} others"]
     }
 </script>
 ```
