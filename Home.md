@@ -1,5 +1,86 @@
 # Feature discussion
 
+## Watchable.unwatch()
+
+```js
+unwatch(prop, onUpdate) {
+    let i = (watchers[prop] || []).findIndex(f => f === onUpdate);
+    if (i === -1) {
+        throw new Error();
+    }
+    watchers.splice(i, 1);
+}
+```
+
+## Data binding
+
+Sophisticated user listing:
+
+```html
+<p data-title="joinText list.authors ', ' map 'name'">
+    <span class="fa fa-pencil"></span>
+    <span data-content="join list.authors 'user' ', ' 3">
+        <template><micro-user></micro-user></template>
+        <template data-name="overflow">
+            + <span data-content="sub list.authors.length 3"></span>
+        </template>
+    </span>
+</p>
+```
+
+Switch:
+
+```html
+<span data-content="switch user.role 'user' 'staff'">
+    <template><button>User action</button></template>
+    <template><button>Staff action</button></template>
+    <template>Nothing to do</template>
+</span>
+
+<span data-content="switch user.staff true">
+    <template><button>Staff action</button></template>
+</span>
+```
+
+Format:
+
+```html
+<span data-content="format 'Hello {user}!' 'user' user.name">
+<span data-content="format 'Hello {user}!'">
+    <template name="user"><micro-user data-user="user"></micro-user></template>
+</span>
+```
+
+Translate (calls format):
+
+```html
+<span data-content="translate 'hello' 'user' user.name">
+```
+
+Advanced translation example:
+
+```html
+<p>
+    <span data-content="translateEditedBy list.authors">
+        <template data-name="authors">
+            <span data-content="join list.authors 'user' ', ' 3">
+                <template><micro-user></micro-user></template>
+            </span>
+        </template>
+    </span>
+</p>
+<script>
+    this.data.translateEditedBy = (ctx, authors) => {
+        let n = authors.length;
+        return micro.bind.translate(ctx, n > 3 ? "edited-by-overflow" : "edited-by", "n", n);
+    }
+    {
+        "edited-by": "edited by {authors}"
+        "edited-by-overflow": ["edited by {authors} and {n} other", "edited by {authors} and {n} others]
+    }
+</script>
+```
+
 ## Update strategies
 
 * Python / JavaScript API:
