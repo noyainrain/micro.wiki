@@ -92,6 +92,24 @@ Advanced translation example:
   * Breaking changes only after deprecation period
   * Service provider decides update time, user needs time to make adjustments
 
+Idea for non-breaking update path for function signatures:
+
+```python
+def foo(a, b):
+    # ...
+# ->
+def foo(a, x, b=None, __version__=1):
+    if __version__ == 1:
+        b, x = x, 'default'
+    else:
+        if b is None:
+            raise Error()
+    # ...
+# ->
+def foo(a, x, b, __version__=2):
+    # ...
+```
+
 ## New features and API stability
 
 Assume that micro introduces a new announcement feature with the following API:
