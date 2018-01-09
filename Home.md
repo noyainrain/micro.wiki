@@ -86,6 +86,8 @@ Advanced translation example:
 * Python / JavaScript API:
   * Breaking changes okay
   * User decides update time
+  * Sometimes non-breaking changes are not possible or only with disproportionate effort:
+    * (JavaScript) Convert `<custom-element>` from/to `<div is="custom-element">` (can only be registered once)
 * Web API:
   * Breaking changes only after deprecation period
   * Service provider decides update time, user needs time to make adjustments
