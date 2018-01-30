@@ -1,5 +1,25 @@
 # Feature discussion
 
+## Roadmap outline
+
+1. MVP / Beta 1:
+   * Target: App is usable in a minimal form. User mistakes are correctable.
+   * Audience: Groups the developers are themselves part of
+   * Feedback channel: Direct
+2. Beta 2:
+   * Target: App is usable on a daily basis. Core functionality is implemented. Use case is clearly apparent to first time users. Feedback from Beta 1 is incorporated.
+   * Audience: Social networks of the developers
+   * Feedback channel: Social networks / App
+3. Beta 3:
+   * Target: App monitoring is available. Feedback from Beta 2 is incorporated.
+   * Audience: Public, announced on various platforms, e.g.:
+     * [Product Hunt](https://www.producthunt.com/)
+     * [Hacker News](https://news.ycombinator.com/)
+     * [Awesome-Selfhosted](https://github.com/Kickball/awesome-selfhosted)
+   * Feedback channel: App / Platforms
+4. Stable:
+   * Target: Features expected from a self-contained app are implemented. Feedback from Beta 3 is incorporated.
+
 ## Watchable.unwatch()
 
 ```js
