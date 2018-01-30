@@ -7,7 +7,7 @@
    * Audience: Groups the developers are themselves part of
    * Feedback channel: Direct
 2. Beta 2:
-   * Target: App is usable on a daily basis. Core functionality is implemented. Use case is clearly apparent to first time users. Feedback from Beta 1 is incorporated.
+   * Target: App is usable on a daily basis. Core functionality is implemented. Purpose is clearly apparent to first time users. Feedback from Beta 1 is incorporated.
    * Audience: Social networks of the developers
    * Feedback channel: Social networks / App
 3. Beta 3:
