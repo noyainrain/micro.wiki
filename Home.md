@@ -1,5 +1,73 @@
 # Feature discussion
 
+## Collection with meta data
+
+```python
+class Collection:
+    """
+    .. describe:: count
+
+       Number of items in the collection (that are not trashed).
+    """
+
+    def __init__(self, host, meta):
+        # ...
+        self.count = meta['count']
+        self.author_ids = meta['author_ids']
+
+    @property
+    def authors(self):
+        return self.app.r.omget(self._author_ids)
+
+    def add(self, item):
+        """Subclass API."""
+        self.app.r.rpush(self.map_key, item.id)
+        self._update()
+
+    def json(self, restricted=False, include=False):
+        return {
+            'count': self.count,
+            **{'author_ids': self._author_ids},
+            **({'authors': [a.json(restricted, include) for a in self.authors]} if include else {})
+        }
+
+    def _update(self):
+        active = [item for item in self.values() if not item.trashed]
+        self.count = len(active)
+        self.author_ids = list(set(author.id for item in active for author in item.authors))
+        self.app.r.oset(self.host[0].id, self.host[0])
+
+class Trashable:
+    def __init__(self, trashed, collection=None, activity=None):
+        # ...
+        self.__collection = collection
+
+    def trash(self):
+        # ...
+        if self.__collection:
+            self.__collection._update()
+
+    def restore(self):
+        # ...
+        if self.__collection:
+            self.__collection._update()
+```
+
+## Event templates
+
+```js
+Object.assign(this.eventTemplates, {
+    "purr": ".foo-purr-event-template"
+});
+this.eventData = {makeURL: foo.makeURL};
+```
+
+```js
+let elem = document.importNode(ui.querySelector(ui.eventTemplates[event.type]).content, true);
+micro.bind.bind(elem, Object.assign({event}, this.eventData));
+li.appendChild(elem);
+```
+
 ## Roadmap outline
 
 1. MVP / Beta 1:
