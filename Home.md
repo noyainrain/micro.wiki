@@ -1,5 +1,42 @@
 # Feature discussion
 
+## Auto-Disabled button
+
+If the button is triggered, it will suspend (disable), then after the promise resume (enable). If
+the button disabled property is modified inbetween (e.g. by the promise itself), we lose this
+change.
+
+```js
+// Suspend:
+this.suspended = true;
+this.disabledResume = false;
+// Resume:
+this.suspended = false;
+this.disabled = this.disabledResume;
+
+class Button {
+    set disabled(value) {
+        if (this.suspended) {
+            this.disabledResume = value;
+        } else {
+            super.disabled = value;
+        }
+    }
+}
+```
+
+## Generalized data binding transforms
+
+At the moment transforms are special functions that receive ctx as first argument. We could rather
+make ctx available as special variable, which can be passed to transforms that really need it.
+
+```js
+let stack = [null].concat(data, micro.bind.transforms);
+// ...
+stack[0] = {ctx};
+// data-content="list ctx posts 'post'"
+```
+
 ## Collection with meta data
 
 ```python
@@ -130,6 +167,27 @@ Switch:
 </span>
 ```
 
+```js
+micro.bind.transforms.switch = function(ctx, value, ...cases) {
+    if (!ctx.elem.__templates__) {
+        ctx.elem.__templates__ = Array.from(ctx.elem.querySelectorAll("template"));
+    }
+
+    let i = cases.indexOf(value);
+    if (i === -1) {
+        i = cases.length;
+    }
+
+    let template = ctx.elem.__templates__[i];
+    if (template) {
+        let child = document.importNode(template.content, true);
+        micro.bind.bind(child, ctx.data);
+        return child;
+    }
+    return "";
+}
+```
+
 Format:
 
 ```html
@@ -218,3 +276,4 @@ How can we solve this? New features that involve the extendable API could be maj
 Rules that may be worth considering:
 
 * [multiline-comment-style](https://eslint.org/docs/rules/multiline-comment-style) (ESLint 4.9)
+* [Naming styles](https://github.com/PyCQA/pylint/pull/1046/files) (Pylint 1.8)
