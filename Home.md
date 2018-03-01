@@ -153,41 +153,6 @@ Sophisticated user listing:
 </p>
 ```
 
-Switch:
-
-```html
-<span data-content="switch user.role 'user' 'staff'">
-    <template><button>User action</button></template>
-    <template><button>Staff action</button></template>
-    <template>Nothing to do</template>
-</span>
-
-<span data-content="switch user.staff true">
-    <template><button>Staff action</button></template>
-</span>
-```
-
-```js
-micro.bind.transforms.switch = function(ctx, value, ...cases) {
-    if (!ctx.elem.__templates__) {
-        ctx.elem.__templates__ = Array.from(ctx.elem.querySelectorAll("template"));
-    }
-
-    let i = cases.indexOf(value);
-    if (i === -1) {
-        i = cases.length;
-    }
-
-    let template = ctx.elem.__templates__[i];
-    if (template) {
-        let child = document.importNode(template.content, true);
-        micro.bind.bind(child, ctx.data);
-        return child;
-    }
-    return "";
-}
-```
-
 Format:
 
 ```html
