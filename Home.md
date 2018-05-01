@@ -1,6 +1,6 @@
 # Feature discussion
 
-## jsonredis sequence and mapping data structure
+## jsonredis sequence / mapping data structure
 
 Next to Redis list we could also support Redis set (for mapping) and sorted set (for sequence and mapping). Experimental branch: https://github.com/noyainrain/micro/tree/seq-map-data-structure
 
