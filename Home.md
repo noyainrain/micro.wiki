@@ -1,5 +1,9 @@
 # Feature discussion
 
+## Type hints
+
+Type hints may further improve code quality, but we should first investigate how they interact with the dynamic nature of Python. Experimental branch: https://github.com/noyainrain/micro/tree/type-hints
+
 ## Underlying jsonredis sequence / mapping data structure
 
 Next to Redis list we could also support Redis set (for mapping) and sorted set (for sequence and mapping). Experimental branch: https://github.com/noyainrain/micro/tree/seq-map-data-structure
