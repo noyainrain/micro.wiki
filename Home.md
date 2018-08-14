@@ -1,5 +1,17 @@
 # Feature discussion
 
+## SVG icons
+
+Cloned content of `<use>` is [placed and layed out](https://www.w3.org/TR/SVG2/struct.html#UseLayout)
+in the current container with the given width, height and preserveAspectRatio of the referenced
+symbol. If width and height are set to 100%, the cloned content scales to the container (centered to
+keep the aspect ratio). The container size is not influenced by the cloned content and must be
+explicitly set, either for each icon (e.g. with `.fa-w-X`) or for all icons to the same size.
+
+```html
+<svg class="svg-inline--fa"><use href="{{ icons_url }}#angle-down"></use></svg>
+```
+
 ## Type hints
 
 Type hints may further improve code quality, but we should first investigate how they interact with the dynamic nature of Python. Experimental branch: https://github.com/noyainrain/micro/tree/type-hints
@@ -243,10 +255,3 @@ Assume that micro introduces a new announcement feature with the following API:
 If an existing micro application already makes use of any of those names, this could lead to breaking behavior (e.g. micro code modifies `Application.announcements` or posts to `/api/announcements` and they have different, unexpected semantics).
 
 How can we solve this? New features that involve the extendable API could be major releases. New features could be introduced behind a feature toggle with a minor release and enabled by default with a major release. DB keys could be prefixed with `micro`.
-
-## Linting
-
-Rules that may be worth considering:
-
-* [multiline-comment-style](https://eslint.org/docs/rules/multiline-comment-style) (ESLint 4.9)
-* [Naming styles](https://github.com/PyCQA/pylint/pull/1046/files) (Pylint 1.8)
