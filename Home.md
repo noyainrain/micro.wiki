@@ -1,5 +1,20 @@
 # Feature discussion
 
+## Experimental type annotations
+
+We step-by-step introduce type annotations for micro on a provisional bases to
+see how it works out in a dynamic language like Python.
+
+Some stumbling blocks:
+
+* [Pylint does not understand @overload](https://github.com/PyCQA/pylint/issues/1581)
+* Generic class with default argument:
+  * Problem: User can annotate class with e.g. `Foo[A]` while default implementation uses `B`
+  * [Default value for TypeVar is not implemented](https://github.com/python/mypy/issues/4236)
+  * Could be solved (effortfully) with overloading `__new__` and two different subclasses
+
+Annotate micro as typed: http://mypy.readthedocs.io/en/latest/installed_packages.html
+
 ## SVG icons
 
 Cloned content of `<use>` is [placed and layed out](https://www.w3.org/TR/SVG2/struct.html#UseLayout)
