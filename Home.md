@@ -31,10 +31,6 @@ explicitly set, either for each icon (e.g. with `.fa-w-X`) or for all icons to t
 
 Type hints may further improve code quality, but we should first investigate how they interact with the dynamic nature of Python. Experimental branch: https://github.com/noyainrain/micro/tree/type-hints
 
-## Underlying jsonredis sequence / mapping data structure
-
-Next to Redis list we could also support Redis set (for mapping) and sorted set (for sequence and mapping). Experimental branch: https://github.com/noyainrain/micro/tree/seq-map-data-structure
-
 ## Auto-Disabled button
 
 If the button is triggered, it will suspend (disable), then after the promise resume (enable). If
