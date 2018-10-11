@@ -1,5 +1,59 @@
 # Feature discussion
 
+## Collection extensions
+
+```python
+class WithAuthors:
+    def __init__(self):
+        self.authors = Collection(RedisSortedSet('{}.authors'.format(self.ids.key), self.app.r.r),
+                                  app=self.app)
+
+    def on_add(self, item):
+        """Subclass API."""
+        self.app.r.zadd(self.authors.ids.key, time.time(), item.author.id)
+
+    def on_remove(self, item):
+        """Subclass API."""
+        if item.author.id not in set(item.author.id for item in self):
+            self.app.zrem(self.authors.ids.key, item.author.id)
+
+    def json(self, *, slc):
+        return {'authors': self.authors.json(slc=slc)}
+
+class Comments(Collection, WithAuthors):
+    def __init__(self):
+        super().__init__()
+        WithAuthors.__init__(self)
+
+    def comment(self):
+        # ...
+        self.on_add(comment)
+
+    def json(self):
+        return {
+            **super().json(),
+            **WithAuthors.json(self, slc=slice(0:2))
+        }
+
+# Maybe trashed count is not so relevant, but nice example of additional collection meta data
+class WithTrashable:
+    def __init__(self):
+        self.__key = '{}.meta'.format(self.ids.key)
+
+    @property
+    def trashed_count(self):
+        return int(self.app.hget(self.__key, 'trashed_count'))
+
+    def on_trash(self, item):
+        self.app.r.hincrby(self.__key, 'trashed_count', 1)
+
+    def on_restore(self, item):
+        self.app.r.hincrby(self.__key, 'trashed_count', -1)
+
+    def json(self):
+        return {'trashed_count', self.trashed_count}
+```
+
 ## Experimental type annotations
 
 We step-by-step introduce type annotations for micro on a provisional bases to
@@ -66,59 +120,6 @@ let stack = [null].concat(data, micro.bind.transforms);
 // ...
 stack[0] = {ctx};
 // data-content="list ctx posts 'post'"
-```
-
-## Collection with meta data
-
-```python
-class Collection:
-    """
-    .. describe:: count
-
-       Number of items in the collection (that are not trashed).
-    """
-
-    def __init__(self, host, meta):
-        # ...
-        self.count = meta['count']
-        self.author_ids = meta['author_ids']
-
-    @property
-    def authors(self):
-        return self.app.r.omget(self._author_ids)
-
-    def add(self, item):
-        """Subclass API."""
-        self.app.r.rpush(self.map_key, item.id)
-        self._update()
-
-    def json(self, restricted=False, include=False):
-        return {
-            'count': self.count,
-            **{'author_ids': self._author_ids},
-            **({'authors': [a.json(restricted, include) for a in self.authors]} if include else {})
-        }
-
-    def _update(self):
-        active = [item for item in self.values() if not item.trashed]
-        self.count = len(active)
-        self.author_ids = list(set(author.id for item in active for author in item.authors))
-        self.app.r.oset(self.host[0].id, self.host[0])
-
-class Trashable:
-    def __init__(self, trashed, collection=None, activity=None):
-        # ...
-        self.__collection = collection
-
-    def trash(self):
-        # ...
-        if self.__collection:
-            self.__collection._update()
-
-    def restore(self):
-        # ...
-        if self.__collection:
-            self.__collection._update()
 ```
 
 ## Event templates
