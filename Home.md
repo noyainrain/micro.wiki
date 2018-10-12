@@ -1,5 +1,83 @@
 # Feature discussion
 
+## Data concepts
+
+* Value object (struct): `{__type__}`, `JSONifiable`
+  * Temporary
+  * Immutable
+  * Equality
+* Entity: `{__type__, id}`, `Object(JSONifiable)`
+  * Persistent
+  * Mutable
+  * Identity
+* Collection: `{count, items, slice}`, `Collection`  
+  Collection of entities; more precisely, a view to a slice of a collection
+
+## API stability
+
+* Always return objects for REST API:
+  * Incompatible change: `"meow"` -> `["meow", 2]`
+  * Compatible change: `{"a": "meow"}` -> `{"a": "meow", "b": 2}`
+* Use options for functions:
+  * Incompatible change: `foo(a, x=None)` -> `foo(a, b, x=None)`
+  * Compatible change: `foo(a, *, x=None)` -> `foo(a, b, *, x=None)`
+  * JavaScript: `foo(a, {x: null} = {})`
+
+### Function update path
+
+* Input change: Overload
+* Behaviour / output change: Overload with feature toggle
+
+```python
+class OnType:
+    pass
+On = OnType()
+
+@overload
+def foo(a: int, *, bar: OnType) -> str:
+    pass
+@overload
+def foo(a: int, *, bar: None = None) -> int:
+    pass
+def foo(a: int, *, bar: OnType = None) -> Union[str, int]:
+    if bar is None:
+        return a + 1
+    return str(a + 1)
+
+foo(2)
+foo(2, bar=On)
+foo(2, bar=On if args.get('bar', False) else None)
+```
+
+```js
+foo(a, {bar: false} = {}) {};
+```
+
+### Object update path
+
+If type of attribute or behaviour of method changes (which we cannot handle otherwise, e.g. conforms
+to a protocol and cannot be called with an additional feature flag):
+
+1. Deprecate old name and add new functionality with alternative name
+2. Switch old name over to new functionality
+3. Optional: Remove alternative name (extra cost, requires another change by API user)
+
+```python
+class Cat:
+    fur: int
+    coat: str
+
+class Cat:
+    fur: str
+    coat: str
+```
+
+```json
+{"__type__": "Cat", "fur": 2, "coat": "tabby"}
+
+{"__type__": "Cat", "fur": "tabby", "coat": "tabby"}
+```
+
 ## Collection extensions
 
 ```python
@@ -234,24 +312,6 @@ Advanced translation example:
 * Web API:
   * Breaking changes only after deprecation period
   * Service provider decides update time, user needs time to make adjustments
-
-Idea for non-breaking update path for function signatures:
-
-```python
-def foo(a, b):
-    # ...
-# ->
-def foo(a, x, b=None, __version__=1):
-    if __version__ == 1:
-        b, x = x, 'default'
-    else:
-        if b is None:
-            raise Error()
-    # ...
-# ->
-def foo(a, x, b, __version__=2):
-    # ...
-```
 
 ## New features and API stability
 
