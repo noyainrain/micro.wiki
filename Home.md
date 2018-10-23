@@ -1,5 +1,36 @@
 # Feature discussion
 
+## Error reports
+
+Data (here for client / JavaScript, but should be similar for server / Python):
+
+* Time
+* Error message
+* Stack
+* State:
+  * URL
+  * User
+  * Device
+  * No way to create memory / core dump for JavaScript (e.g. see
+    https://github.com/getsentry/sentry-javascript/issues/990), alternatives:
+    * window (globals)
+    * document.documentElement.innerHTML (DOM)
+    * ...
+  * localStorage
+  * ...
+* "Breadcrumbs", i.e. user interaction, navigation, ... (e.g. see
+  https://docs.sentry.io/learn/breadcrumbs/?platform=javascript)
+
+Store as file in home (too large for log / email and should also work in case of database error) and
+log error message along with report file name.
+
+UI consent (if needed, depending on data):
+
+* We'd kindly like to ask your permission to send error reports to help us fix 'em all.
+* An error report contains information about the action(s) that lead to the error (e.g. which
+  button(s) you clicked)
+* Yes, Not now, Never
+
 ## Data concepts
 
 * Value object (struct): `{__type__}`, `JSONifiable`
