@@ -115,6 +115,8 @@ Major dependency updates are breaking changes.
 
 If micro and a micro user share the same dependency `A 1.*` and micro upgrades to `A 2.*`, we break the user's deployment, because different incompatible versions cannot be installed next to each other. According to the [SemVer FAQ](https://semver.org/#what-should-i-do-if-i-update-my-own-dependencies-without-changing-the-public-api), dependency updates should not be considered breaking unless the public API changes. We would however argue that the *package* is part of the public API.
 
+It may be possible to make a major dependency update non-breaking by supporting both versions for a deprecation period, but this would likely result in a non-justifiable amount of workaround code.
+
 ## Collection extensions
 
 ```python
