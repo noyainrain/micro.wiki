@@ -1,5 +1,11 @@
 # Feature discussion
 
+## Issue types
+
+**bug.critical**: Bug that disables a substantial feature, use case or the entire app. For non-deterministic /
+performance bugs, functionality is considered disabled if fail rate > success rate / run time >>
+expected time.
+
 ## Error reports
 
 Data (here for client / JavaScript, but should be similar for server / Python):
