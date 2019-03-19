@@ -55,6 +55,7 @@ Data (here for client / JavaScript, but should be similar for server / Python):
     * window (globals)
     * document.documentElement.innerHTML (DOM)
     * ...
+    * ([How to create a Python memory dump?](https://unix.stackexchange.com/questions/11185/dump-process-core-without-killing-the-process))
   * localStorage
   * ...
 * "Breadcrumbs", i.e. user interaction, navigation, ... (e.g. see
