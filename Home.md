@@ -1,5 +1,38 @@
 # Feature discussion
 
+## Cancellation of blocking operations
+
+Using signals to interrupt blocking operations is not always possible in Python:
+
+> Python signal handlers are always executed in the main Python thread, even if the signal was received in another thread.
+
+Mechanism inspired by [AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal):
+
+```python
+class CancelSignal:
+    cancelled: bool
+    on_cancel: Optional[Callable[[], None]]
+
+    def cancel(self):
+        self.cancelled = True
+        if self.on_cancel:
+            self.on_cancel()
+```
+
+Example for `bzpoptimed()`:
+
+```python
+def bzpoptimed(..., signal: CancelSignal = None):
+    if signal:
+        signal.on_cancel = partial(r.publish, channel, 'int')
+    ...
+    while True:
+        ...
+        if signal and signal.cancelled:
+            raise CancelledError()
+        p.get_message(...)
+```
+
 ## Issue types
 
 **bug.critical**: Bug that disables a substantial feature, use case or the entire app. For non-deterministic /
