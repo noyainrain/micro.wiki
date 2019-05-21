@@ -1,5 +1,16 @@
 # Feature discussion
 
+## Keyboard shortcut compatibility
+
+* Not all characters are available across keyboard layouts, e.g. ``¥`` with German layout
+* "Alt Graph" characters are produced with different modifiers depending on platform and thus
+  * combinations with "Alt Graph" characters are not availabe accross platform, e.g. ``ß`` on Windows (would be ``Alt+Control+ß``)
+  * combinations with ``Alt`` are not available across platform, e.g. ``Alt+S`` on macOS (would be ``Alt+ß``)
+
+To ensure combatibility, do not define shortcuts with ``Alt`` and only use characters available across keyboard layouts, without "Alt Graph" (e.g. ``A-Z``, ``0-9``, ``.,``, ...).
+
+Non-Latin keyboard layouts are typically used in combination with a secondary latin layout and users can switch layouts to activate shortcuts. For an improved experience, native software may match shortcuts against all installed layouts (e.g. ``Ψ`` and ``C`` with Greek layout), but unfortunately there is no adequate web API.
+
 ## Cancellation of blocking operations
 
 Using signals to interrupt blocking operations is not always possible in Python:
