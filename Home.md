@@ -1,5 +1,22 @@
 # Feature discussion
 
+## Web app directories
+
+* [Appscope](https://appsco.pe/)
+* [PWA Directory](https://pwa-directory.appspot.com/)
+
+Considered alternatives:
+
+* [Outweb](https://outweb.io/)  
+  No submission status, no maintenance (see https://github.com/mariusclaret/outweb/issues/2)
+* [pwa.rocks](https://pwa.rocks/)  
+  No maintenance (see https://github.com/pwarocks/pwa.rocks/issues/288)
+
+Note that it would also be possible to publish on platform app stores, at least with considerable effort:
+
+* [PWA Builder](https://www.pwabuilder.com/)
+* [TWA](https://developers.google.com/web/updates/2019/02/using-twa)
+
 ## Keyboard shortcut compatibility
 
 * Not all characters are available across keyboard layouts, e.g. ``¥`` with German layout
