@@ -1,5 +1,9 @@
 # Feature discussion
 
+## Support web share target
+
+Experimental branch: https://github.com/noyainrain/micro/tree/share-target
+
 ## Web app directories
 
 * [Appscope](https://appsco.pe/)
